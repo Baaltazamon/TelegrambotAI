@@ -10,6 +10,7 @@ public sealed class BotApplication
 {
     private const int HistoryMessageLimit = 12;
     private const string SystemPrompt = "You are a helpful assistant inside a Telegram bot. Answer clearly, briefly, and in the user's language when possible.";
+    private static readonly string[] GroupPrefixes = ["AI:", "AI "];
 
     private readonly TelegramHttpClient _telegramClient;
     private readonly OpenCompatibleAiClient _aiClient;
@@ -70,18 +71,36 @@ public sealed class BotApplication
 
         var state = _chatStates.GetOrAdd(message.Chat.Id, _ => new ChatState(DetectLanguage(message.From?.LanguageCode)));
         var language = state.Language;
+        var isGroupChat = IsGroupChat(message.Chat.Type);
 
         if (string.IsNullOrWhiteSpace(message.Text))
         {
+            if (isGroupChat)
+            {
+                return;
+            }
+
             await _telegramClient.SendMessageAsync(message.Chat.Id, _localization.Get(language, "empty"), cancellationToken);
             return;
         }
 
-        var text = message.Text.Trim();
+        var rawText = message.Text;
+        var text = rawText.Trim();
 
         if (text.StartsWith('/'))
         {
             await HandleCommandAsync(message.Chat.Id, text, state, cancellationToken);
+            return;
+        }
+
+        if (isGroupChat && !TryExtractAddressedGroupMessage(rawText, out text))
+        {
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            await _telegramClient.SendMessageAsync(message.Chat.Id, _localization.Get(language, "empty"), cancellationToken);
             return;
         }
 
@@ -185,6 +204,28 @@ public sealed class BotApplication
     private static string DetectLanguage(string? telegramLanguageCode)
     {
         return telegramLanguageCode?.StartsWith("en", StringComparison.OrdinalIgnoreCase) == true ? "en" : "ru";
+    }
+
+    private static bool IsGroupChat(string chatType)
+    {
+        return chatType is "group" or "supergroup";
+    }
+
+    private static bool TryExtractAddressedGroupMessage(string text, out string prompt)
+    {
+        foreach (var prefix in GroupPrefixes)
+        {
+            if (!text.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            prompt = text[prefix.Length..].Trim();
+            return true;
+        }
+
+        prompt = string.Empty;
+        return false;
     }
 
     private sealed class ChatState

@@ -1,6 +1,6 @@
 {
-  "start": "The bot is ready. Send any message and I will answer through the selected AI.",
-  "help": "Commands:\n/start - greeting\n/help - help\n/provider - current AI\n/lang ru - Russian\n/lang en - English\n/clear - clear chat history",
+  "start": "The bot is ready. In a private chat, send any message and I will answer through the selected AI. In groups, start the message with `AI:` or `AI ` so I know it is addressed to me.",
+  "help": "Commands:\n/start - greeting\n/help - help\n/provider - current AI\n/lang ru - Russian\n/lang en - English\n/clear - clear chat history\n\nIn groups, the bot only answers when the message starts with `AI:` or `AI `.",
   "provider": "Current AI: {0}\nModel: {1}",
   "cleared": "Chat history was cleared.",
   "error": "Failed to get an AI response. Please check your keys and configuration.",
