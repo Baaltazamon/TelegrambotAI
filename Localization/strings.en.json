@@ -1,0 +1,13 @@
+{
+  "start": "The bot is ready. Send any message and I will answer through the selected AI.",
+  "help": "Commands:\n/start - greeting\n/help - help\n/provider - current AI\n/lang ru - Russian\n/lang en - English\n/clear - clear chat history",
+  "provider": "Current AI: {0}\nModel: {1}",
+  "cleared": "Chat history was cleared.",
+  "error": "Failed to get an AI response. Please check your keys and configuration.",
+  "empty": "Please send a text message.",
+  "lang_changed_ru": "Язык переключен на русский.",
+  "lang_changed_en": "Language switched to English.",
+  "lang_unknown": "Only ru and en are supported.",
+  "processing": "Processing your message...",
+  "config_error": "Configuration error: {0}"
+}

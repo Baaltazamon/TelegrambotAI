@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+.idea/
+.appdata/
+.dotnet/
+.nuget/
+
+Config/ai-provider.txt
+Config/telegram-token.txt

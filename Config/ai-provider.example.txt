@@ -1,0 +1,5 @@
+Название AI/Name AI
+chatgpt
+
+Твой ApiKey/Your Apikey
+your_api_key_here
